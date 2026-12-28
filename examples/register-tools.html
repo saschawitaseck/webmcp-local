@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Register local business tools</title></head>
+<body>
+  <script type="module">
+    import { extractLocalTruth, registerLocalBusinessTools } from "../dist/esm/index.js";
+
+    const html = await (await fetch("./cedar-creek-barn.html")).text();
+    const [venue] = extractLocalTruth(html).businesses;
+
+    // Registers four tools when the browser supports WebMCP; does nothing otherwise.
+    const registration = await registerLocalBusinessTools({ truth: venue });
+    console.log(registration.supported ? `Registered ${registration.registered.join(", ")}` : "WebMCP is not available in this browser");
+  </script>
+</body>
+</html>

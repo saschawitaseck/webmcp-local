@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cedar Creek Barn · Weddings and events in Portland, OR</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EventVenue",
+        "@id": "https://cedarcreekbarn.example/#venue",
+        "name": "Cedar Creek Barn",
+        "url": "https://cedarcreekbarn.example/",
+        "description": "A restored timber barn for weddings and celebrations, with a covered terrace and on-site parking.",
+        "telephone": "+1-503-555-0142",
+        "email": "hello@cedarcreekbarn.example",
+        "address": { "@id": "https://cedarcreekbarn.example/#address" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 45.5231, "longitude": -122.6765 },
+        "maximumAttendeeCapacity": 180,
+        "priceRange": "$$$",
+        "offers": [
+          { "@type": "Offer", "name": "Saturday wedding hire", "price": 4500, "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Weekday hire", "price": 2800, "priceCurrency": "USD" }
+        ],
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Friday", "https://schema.org/Saturday", "https://schema.org/Sunday"], "opens": "09:00", "closes": "23:00" }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "name": "Request a date hold",
+          "target": { "@type": "EntryPoint", "urlTemplate": "https://cedarcreekbarn.example/api/holds" }
+        },
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "timezone", "value": "America/Los_Angeles" },
+          { "@type": "PropertyValue", "name": "availabilityEndpoint", "value": "https://cedarcreekbarn.example/api/availability" },
+          { "@type": "PropertyValue", "name": "deposit", "value": "25% deposit to confirm after owner approval" },
+          { "@type": "PropertyValue", "name": "cancellationPolicy", "value": "Free cancellation until 60 days before the event" },
+          { "@type": "PropertyValue", "name": "minimumHire", "value": "One full day" }
+        ],
+        "sameAs": ["https://example.social/cedarcreekbarn"]
+      },
+      {
+        "@type": "PostalAddress",
+        "@id": "https://cedarcreekbarn.example/#address",
+        "streetAddress": "4180 Cedar Creek Road",
+        "addressLocality": "Portland",
+        "addressRegion": "OR",
+        "postalCode": "97219",
+        "addressCountry": "US"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <h1>Cedar Creek Barn</h1>
+  <p>Weddings and events for up to 180 guests.</p>
+</body>
+</html>

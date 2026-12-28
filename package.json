@@ -1,0 +1,68 @@
+{
+  "name": "webmcp-local",
+  "version": "0.1.0",
+  "description": "Turn a local business website into something booking agents can read and act on: validate schema.org JSON-LD, generate /llms.txt and W3C WebMCP tools, and model owner-approved booking holds. Zero runtime dependencies.",
+  "keywords": [
+    "webmcp",
+    "llms.txt",
+    "schema.org",
+    "json-ld",
+    "local-business",
+    "booking",
+    "event-venue",
+    "structured-data",
+    "cli"
+  ],
+  "homepage": "https://github.com/saschawitaseck/webmcp-local#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saschawitaseck/webmcp-local.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saschawitaseck/webmcp-local/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Sascha Witaseck",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "webmcp-local": "./bin/webmcp-local.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && vitest run",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
