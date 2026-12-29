@@ -10,7 +10,22 @@ It works for any local business that takes bookings: event and wedding venues, s
 
 ## Install
 
-The package is not on npm yet, so install it from source. It needs Node.js 20 or later.
+Install from the [GitHub release](https://github.com/saschawitaseck/webmcp-local/releases/tag/v0.1.0). Needs Node.js 20 or later.
+
+```sh
+npm install https://github.com/saschawitaseck/webmcp-local/releases/download/v0.1.0/webmcp-local-0.1.0.tgz
+./node_modules/.bin/webmcp-local validate node_modules/webmcp-local/examples/cedar-creek-barn.html
+```
+
+To run it without a permanent install, use your own HTML file:
+
+```sh
+npx --yes --package https://github.com/saschawitaseck/webmcp-local/releases/download/v0.1.0/webmcp-local-0.1.0.tgz webmcp-local validate page.html
+```
+
+The same release includes `SHA256SUMS` to check the downloaded package.
+
+Or run it from source:
 
 ```sh
 git clone https://github.com/saschawitaseck/webmcp-local && cd webmcp-local
