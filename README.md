@@ -10,14 +10,13 @@ It works for any local business that takes bookings: event and wedding venues, s
 
 ## Install
 
-```sh
-npm install webmcp-local
-```
-
-Or run the CLI without installing:
+The package is not on npm yet, so install it from source. It needs Node.js 20 or later.
 
 ```sh
-npx webmcp-local validate index.html
+git clone https://github.com/saschawitaseck/webmcp-local && cd webmcp-local
+npm ci
+npm run build
+node bin/webmcp-local.js validate examples/cedar-creek-barn.html
 ```
 
 ## CLI
@@ -32,7 +31,7 @@ webmcp-local extract <html-file> [--business <n>]
 Use `-` as the file to read HTML from stdin.
 
 ```text
-$ npx webmcp-local validate examples/harborview-conservatory.html
+$ webmcp-local validate examples/harborview-conservatory.html
 FAIL  examples/harborview-conservatory.html
 Score: 42/100   Businesses: 2   JSON-LD blocks: 2
   #0 Harborview Conservatory [EventVenue, CivicStructure] score 45/100 ok
@@ -213,4 +212,4 @@ npm pack --dry-run
 
 Apache-2.0. See [LICENSE](./LICENSE).
 
-Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com), open discovery and booking infrastructure that helps local business owners connect with booking agents, starting with event venues.
+Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com), the social app for local business owners, starting with wedding venues.
