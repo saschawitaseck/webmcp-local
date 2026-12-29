@@ -15,7 +15,11 @@ Install from the [GitHub release](https://github.com/saschawitaseck/webmcp-local
 ```sh
 npm install https://github.com/saschawitaseck/webmcp-local/releases/download/v0.1.0/webmcp-local-0.1.0.tgz
 ./node_modules/.bin/webmcp-local validate node_modules/webmcp-local/examples/cedar-creek-barn.html
+./node_modules/.bin/webmcp-local llms-txt node_modules/webmcp-local/examples/cedar-creek-barn.html
+./node_modules/.bin/webmcp-local tools node_modules/webmcp-local/examples/cedar-creek-barn.html
 ```
+
+The example page is inside the release, so you do not need a clone. `validate` should print `PASS` and `Score: 100/100` for Cedar Creek Barn. `llms-txt` prints the `/llms.txt` it would write, and `tools` prints the WebMCP tool list. I ran these three commands from a fresh install of the v0.1.0 release on 29 Dec 2026.
 
 To run it without a permanent install, use your own HTML file:
 
