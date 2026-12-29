@@ -212,7 +212,30 @@ function isOpen(state: HoldState): boolean {
 }
 
 /** Pure operations on hold records. */
-export const HoldStateMachine = {
+export const HoldStateMachine: {
+  readonly states: readonly HoldState[];
+  readonly transitions: Readonly<Record<HoldState, Readonly<Partial<Record<HoldEvent, HoldState>>>>>;
+  /** Creates a new hold in state "held". */
+  readonly create: (request: HoldRequest, options?: CreateHoldOptions) => HoldRecord;
+  /** True when an open hold's deadline has passed at the given time. */
+  readonly isDue: (record: HoldRecord, now?: Instant) => boolean;
+  /** Returns the events allowed from the record's current state, ignoring deadlines. */
+  readonly allowedEvents: (record: HoldRecord) => HoldEvent[];
+  readonly canTransition: (record: HoldRecord, event: HoldEvent, now?: Instant) => boolean;
+  /**
+   * Applies an event and returns a new record. Throws HoldError for illegal
+   * transitions. If the deadline has passed, only "expire" is accepted; any
+   * other event fails with code "hold_expired".
+   */
+  readonly transition: (
+    record: HoldRecord,
+    event: HoldEvent,
+    options?: { now?: Instant; actor?: HoldHistoryEntry["actor"]; note?: string },
+  ) => HoldRecord;
+  /** Moves an open hold to "expired" if its deadline has passed; otherwise returns a copy unchanged. */
+  readonly expireIfDue: (record: HoldRecord, now?: Instant) => HoldRecord;
+  readonly isTerminal: (record: HoldRecord) => boolean;
+} = {
   states: HOLD_STATES,
   transitions: HOLD_TRANSITIONS,
 
