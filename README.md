@@ -38,6 +38,8 @@ npm run build
 node bin/webmcp-local.js validate examples/cedar-creek-barn.html
 ```
 
+To use the library from [JSR](https://jsr.io/@saschawitaseck/webmcp-local), run `npx jsr add @saschawitaseck/webmcp-local`.
+
 ## CLI
 
 ```sh
