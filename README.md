@@ -233,4 +233,4 @@ npm pack --dry-run
 
 Apache-2.0. See [LICENSE](./LICENSE).
 
-Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com), the social app for local business owners, starting with wedding venues.
+Made by Sascha Witaseck, who is building [Carver](https://meetcarver.com), the all-in-one platform local businesses run on, starting with wedding venues.
