@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Juniper Lane Salon · Hair salon in Austin, TX</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HairSalon",
+        "@id": "https://juniperlanesalon.example/#salon",
+        "name": "Juniper Lane Salon",
+        "url": "https://juniperlanesalon.example/",
+        "description": "A four-chair hair salon for cuts, colour and styling, by appointment.",
+        "telephone": "+1-512-555-0173",
+        "email": "hello@juniperlanesalon.example",
+        "address": { "@id": "https://juniperlanesalon.example/#address" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 30.2672, "longitude": -97.7431 },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "offers": [
+          { "@type": "Offer", "name": "Cut and finish", "price": 65, "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Colour and cut", "price": 140, "priceCurrency": "USD" }
+        ],
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"], "opens": "09:00", "closes": "19:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Saturday", "opens": "09:00", "closes": "17:00" }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "name": "Request an appointment",
+          "target": { "@type": "EntryPoint", "urlTemplate": "https://juniperlanesalon.example/api/appointments" }
+        },
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "timezone", "value": "America/Chicago" },
+          { "@type": "PropertyValue", "name": "availabilityEndpoint", "value": "https://juniperlanesalon.example/api/availability" },
+          { "@type": "PropertyValue", "name": "deposit", "value": "No deposit for a first appointment" },
+          { "@type": "PropertyValue", "name": "cancellationPolicy", "value": "Free cancellation until 24 hours before the appointment" }
+        ],
+        "sameAs": ["https://example.social/juniperlanesalon"]
+      },
+      {
+        "@type": "PostalAddress",
+        "@id": "https://juniperlanesalon.example/#address",
+        "streetAddress": "212 Juniper Lane",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78704",
+        "addressCountry": "US"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <h1>Juniper Lane Salon</h1>
+  <p>Cuts, colour and styling by appointment, Tuesday to Saturday.</p>
+</body>
+</html>

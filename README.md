@@ -29,6 +29,18 @@ npx --yes --package https://github.com/saschawitaseck/webmcp-local/releases/down
 
 The same release includes `SHA256SUMS` to check the downloaded package.
 
+### A salon example
+
+The repository also has a salon page, [examples/juniper-lane-salon.html](examples/juniper-lane-salon.html), with `HairSalon` JSON-LD for a fictional salon in Austin, TX. It is newer than the v0.1.0 release, so run it from a checkout:
+
+```sh
+git clone https://github.com/saschawitaseck/webmcp-local && cd webmcp-local
+npm ci && npm run build
+node bin/webmcp-local.js validate examples/juniper-lane-salon.html
+```
+
+It prints `PASS` and `Score: 90/100`, with one warning, `missing_capacity`: a salon page does not publish `maximumAttendeeCapacity`, and the score counts that field for every business type.
+
 Or run it from source:
 
 ```sh
